@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PPTDistanceDichotomy.universal_upper_refined",
+    "PPTDistanceDichotomy.exact_sharp_constant_rect",
+    "PPTDistanceDichotomy.square_constant_bounds",
+    "PPTDistanceDichotomy.square_sharp_separation",
+    "PPTDistanceDichotomy.ppt_floor_hard_barrier",
+    "PPTDistanceDichotomy.sharp_two_qubit",
+    "PPTDistanceDichotomy.pure_opt_eq_neg",
+    "PPTDistanceDichotomy.rank_two_counterexample_strict_comparison"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

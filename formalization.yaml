@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Rectangular-Square Dichotomy Between Negativity and Partial-Transpose Trace Distance to the PPT Set
+  description: 'For a finite-dimensional bipartite quantum state R on C^m tensor C^n (m, n >= 2), let N(R)
+    = (||R^Gamma||_1 - 1)/2 be its ordinary negativity under partial transposition Gamma = T_B on the second
+    factor, let D_PT(R) = inf_{S in PPT} ||R^Gamma - S^Gamma||_1 / 2 be its partial-transpose trace distance
+    to the PPT states, and let c(m, n) = sup_{state R, N(R) > 0} D_PT(R) / N(R). This formalization proves
+    eight theorems in PPTDistanceDichotomy: (1) for every bipartite state R on finite I x J with d = min(|I|,
+    |J|), D_PT(R) <= d N(R)(1 + N(R)) / (1 + d N(R)); (2) for every m, n >= 2 with m != n, c(m, n) = min(m, n)
+    and no state with N(R) > 0 attains the supremum; (3) for every m >= 2, m - 1 <= c(m, m) <= m and every
+    square state with N(R) > 0 satisfies D_PT(R)/N(R) < m; (4) for every m >= 2, c(m, m) <= b_m < m where
+    b_m = m - 1 + t_m^2 and t_m = (sqrt(m^2 + 2m - 1) - (m - 1)) / 2; (5) for every m >= 2, every Hermitian
+    operator Q on Fin m x Fin m with Q^Gamma >= 0, Q >= |Phi_m><Phi_m|, and Q >= alpha I satisfies Re Tr(Q)
+    - alpha >= m - 1/(m + 1); (6) c(2, 2) = 1; (7) every pure state |x><x| on finite I x J satisfies
+    D_PT = N; and (8) on C^2 tensor C^3, the explicit rank-2 witness state witnessRho (1/4) satisfies
+    N > 0 and D_PT / N > 271/200 > 48 - 8 sqrt(34).'
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P40
+  - 81P45
+  - 15A60
+  - 15B48
+sources:
+- title: The Rectangular-Square Dichotomy Between Negativity and Partial-Transpose Trace Distance to the PPT Set
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/dbdd2e5cf1732a55d82a999772d93e2fbc8a0c4c/ppt_distance_negativity_dichotomy
+  relationship: other
+  note: Original proof and Lean 4 formalization produced jointly and autonomously by Hermes Agent (Nous
+    Research); the companion exposition is published in NousResearch/math-and-science.
+- title: Hierarchy of multipartite correlations based on concentratable entanglement
+  authors:
+  - R. Ganardi
+  - M. Miller
+  - T. Paterek
+  - M. Zukowski
+  type: paper
+  id: https://doi.org/10.22331/q-2022-03-08-654
+  relationship: background
+  note: Introduces the PPT trace-distance vs. negativity equality conjecture (Quantum 6, 654, 2022, Conjecture 1).
+- title: Binegativity and geometry of entangled states in two qubits
+  authors:
+  - Satoshi Ishizaka
+  type: paper
+  id: https://arxiv.org/abs/quant-ph/0308056
+  relationship: background
+  note: Establishes positive binegativity for every two-qubit state (Phys. Rev. A 69, 020301(R), 2004).
+status:
+  scope: 'Formally proves all eight exported theorems in PPTDistanceDichotomy (Challenge.lean verified against
+    Solution.lean by lake comparator with nanoda and Lean default kernels): universal nonlinear pinching
+    bound, exact rectangular constant c(m, n) = min(m, n) with non-attainment for all m != n >= 2, square
+    lower bound m - 1 <= c(m, m) <= m and strict quadratic upper bound c(m, m) <= b_m < m for all m >= 2,
+    identity-floor hard barrier m - 1/(m + 1) for all m >= 2, exact two-qubit equality c(2, 2) = 1, exact
+    pure-state equality D_PT = N in arbitrary finite bipartite dimensions, and the explicit rank-2 2x3
+    counterexample achieving D_PT/N > 271/200 > 48 - 8 sqrt(34). Exact values of c(m, m) in [m - 1, b_m]
+    for m >= 3 remain open, and the companion manuscript''s exploratory numerical estimates for the two-vector
+    GPB reduction lie outside Lean.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PPTDistanceDichotomy.universal_upper_refined
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.exact_sharp_constant_rect
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.square_constant_bounds
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.square_sharp_separation
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.ppt_floor_hard_barrier
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.sharp_two_qubit
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.pure_opt_eq_neg
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PPTDistanceDichotomy.rank_two_counterexample_strict_comparison
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (discovery-engine)
+    tool_setup: 'Autonomous cross-model theorem discovery, Lean 4.36.0 formalization with compiled NousLib
+      operator reuse (BipartitePartialTranspose and BipartitePinchingRepair), adversarial referee verification,
+      lake build, #print axioms, and lake comparator.'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent (Nous Research). Maintained and verified
+    by Jeffrey Quesnelle (Nous Research).
+fidelity:
+  divergences: Exact values of c(m, m) in [m - 1, b_m] for m >= 3 remain open. Exploratory numerical bounds
+    for the companion manuscript's two-vector GPB spectral reduction and the algebraic verification of the
+    prior rank-5 two-qutrit counterexample value 48 - 8 sqrt(34) live in the companion paper and Python
+    exact-arithmetic script rather than in Challenge.lean.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against companion paper Theorems 1-2 and Proposition 7
+    was performed by Hermes Agent''s automated cross-model referee, separately from (1) the automated companion
+    manuscript review and (2) mechanical Lean 4.36.0 verification (lake build, #print axioms, and lake
+    comparator). No human mathematician has independently audited Challenge.lean line by line against the
+    source problem; Jeffrey Quesnelle oversaw pipeline execution and repository maintenance.'
+alignment:
+  namespace: PPTDistanceDichotomy
+  statements:
+  - source: Companion paper Theorem 1 (nonlinear pinching upper bound)
+    lean: PPTDistanceDichotomy.universal_upper_refined
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1 (exact rectangular sharp constant and non-attainment)
+    lean: PPTDistanceDichotomy.exact_sharp_constant_rect
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1 (square lower bound and strict inequality < m)
+    lean: PPTDistanceDichotomy.square_constant_bounds
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1 (universal strict square separation c(m,m) <= b_m < m)
+    lean: PPTDistanceDichotomy.square_sharp_separation
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Proposition 7 (state-independent identity-floor barrier m - 1/(m+1))
+    lean: PPTDistanceDichotomy.ppt_floor_hard_barrier
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorems 1 and 2 (two-qubit exactness c(2,2) = 1)
+    lean: PPTDistanceDichotomy.sharp_two_qubit
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 2 (pure-state exactness D_PT = N in arbitrary finite dimensions)
+    lean: PPTDistanceDichotomy.pure_opt_eq_neg
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 2 (minimal 2x3 rank-2 counterexample beating 48 - 8 sqrt(34))
+    lean: PPTDistanceDichotomy.rank_two_counterexample_strict_comparison
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib4. Produced with Hermes Agent (Nous Research).
